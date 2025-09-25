@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Prime - Repositório de Arquivos</title>
+
+    <style>
+        /* CSS com Visual Moderno e Profissional - "Elegância Corporativa" */
+        @import url('https://fonts.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+
+        :root {
+            --background-dark: #121212; /* Preto carvão */
+            --container-dark: #1e1e1e; /* Cinza de profundidade */
+            --primary-color: #004d9c;  /* Azul da marca */
+            --accent-color: #f7931e;   /* Laranja de destaque */
+            --text-color: #f0f0f0;    /* Branco suave para texto */
+            --white-color: #ffffff;   /* Branco puro para títulos */
+            --border-radius: 12px;
+            --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            width: 100%;
+            background-color: var(--container-dark);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+        }
+
+        .logo {
+            max-height: 70px;
+            object-fit: contain;
+        }
+
+        .container {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 60px 20px;
+        }
+
+        #login-screen, #main-screen {
+            background-color: var(--container-dark);
+            padding: 50px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 100%;
+            max-width: 550px;
+            text-align: center;
+        }
+        
+        h2 {
+            color: var(--white-color);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #3a3a3a;
+            background-color: #2a2a2a;
+            color: var(--white-color);
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .error-message {
+            color: #ef476f;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .nav-button, #login-button, .file-list button {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            border: none;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .nav-button:hover, #login-button:hover, .file-list button:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px rgba(247, 147, 30, 0.4);
+        }
+
+        .file-list {
+            margin-top: 25px;
+            list-style: none;
+            text-align: left;
+        }
+
+        .file-list button {
+            width: 100%;
+            background-color: var(--container-dark);
+            color: var(--white-color);
+            padding: 15px;
+            margin-bottom: 12px;
+            transition: background-color 0.2s ease;
+            box-shadow: var(--box-shadow);
+        }
+
+        .file-list button:hover {
+            background-color: var(--primary-color);
+        }
+
+        /* Estilos do Modal de PDF */
+        .pdf-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .pdf-viewer-container {
+            position: relative;
+            background-color: var(--container-dark);
+            width: 95%;
+            height: 95%;
+            max-width: 1100px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pdf-viewer-header {
+            background-color: var(--background-dark);
+            color: var(--white-color);
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .pdf-viewer-header h3 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--white-color);
+            font-size: 30px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--accent-color);
+        }
+        
+        #pdf-viewer-iframe {
+            flex-grow: 1;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            #login-screen, #main-screen {
+                padding: 25px;
+            }
+            .pdf-viewer-container {
+                width: 98%;
+                height: 98%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <img src="Rede Auto Prime II.png" alt="Logo Auto Prime" class="logo">
+    </header>
+
+    <main class="container">
+        <section id="login-screen">
+            <h2>Acesso Restrito</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Login:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Senha:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" id="login-button">Entrar</button>
+                <p id="error-message" class="error-message hidden"></p>
+            </form>
+        </section>
+
+        <section id="main-screen" class="hidden">
+            <h2>Navegação de Arquivos</h2>
+            <div class="button-grid">
+                <button class="nav-button" data-folder="POPs">POPs</button>
+                <button class="nav-button" data-folder="Contratos de trabalho">Contratos de Trabalho</button>
+                <button class="nav-button" data-folder="Ordens De Serviço">Ordens de Serviço</button>
+                <button class="nav-button" data-folder="Remuneração Variável">Remuneração Variável</button>
+                <button class="nav-button" data-folder="Manuais de Gestão">Manuais de Gestão</button>
+            </div>
+            <div id="file-list" class="file-list"></div>
+        </section>
+    </main>
+
+    <div id="pdf-modal" class="pdf-modal hidden">
+        <div class="pdf-viewer-container">
+            <div class="pdf-viewer-header">
+                <h3 id="pdf-title"></h3>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <iframe id="pdf-viewer-iframe" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script type="module">
+        // Importa as funções do Firebase App, Firestore e Storage
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+        import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+        import { getStorage, ref, listAll, getDownloadURL } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-storage.js";
+
+        // Configuração do projeto para Login (calculadoraautoprime)
+        const firebaseConfigLogin = {
+            apiKey: "AIzaSyCXNM4mPkpY0fcX1rJxB22Fag0zSFlJsM8",
+            authDomain: "calculadoraautoprime-81551.firebaseapp.com",
+            projectId: "calculadoraautoprime-81551",
+            storageBucket: "calculadoraautoprime-81551.firebasestorage.app",
+            messagingSenderId: "745713515166",
+            appId: "1:745713515166:web:bfc2359c7ceed6dcdd998f",
+            measurementId: "G-407CDSRX48"
+        };
+        
+        // Configuração do projeto para Repositório de Arquivos
+        const firebaseConfigArquivos = {
+            apiKey: "AIzaSyC86jim3OANsBMk4SZxhK7AT5YKspplsQg",
+            authDomain: "repositorioarquivos-55281.firebaseapp.com",
+            projectId: "repositorioarquivos-55281",
+            storageBucket: "repositorioarquivos-55281.firebasestorage.app",
+            messagingSenderId: "118707393524",
+            appId: "1:118707393524:web:380bad1377fd1276aa9fa1",
+            measurementId: "G-3EMQN5HJBY"
+        };
+        
+        // Inicializa os dois projetos do Firebase
+        const appLogin = initializeApp(firebaseConfigLogin, "loginApp");
+        const db = getFirestore(appLogin); 
+        
+        const appArquivos = initializeApp(firebaseConfigArquivos, "arquivosApp");
+        const storage = getStorage(appArquivos);
+        
+        // Elementos do DOM
+        const loginForm = document.getElementById('login-form');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const errorMessage = document.getElementById('error-message');
+        const loginScreen = document.getElementById('login-screen');
+        const mainScreen = document.getElementById('main-screen');
+        const navButtons = document.querySelectorAll('.nav-button');
+        const fileListContainer = document.getElementById('file-list');
+        const pdfModal = document.getElementById('pdf-modal');
+        const pdfViewerIframe = document.getElementById('pdf-viewer-iframe');
+        const pdfTitle = document.getElementById('pdf-title');
+        const closeModalBtn = document.getElementById('close-modal');
+        
+        async function validateLogin(usuario, senha) {
+            try {
+                const q = query(collection(db, "LoginSenhaPOP"), where("usuario", "==", usuario), where("senha", "==", senha));
+                const querySnapshot = await getDocs(q);
+        
+                if (querySnapshot.empty) {
+                    displayError("Login ou senha incorretos.");
+                    return false;
+                }
+        
+                showMainScreen();
+                return true;
+            } catch (error) {
+                console.error("Erro ao validar login:", error);
+                displayError("Erro ao tentar logar. Tente novamente.");
+                return false;
+            }
+        }
+        
+        function showMainScreen() {
+            loginScreen.classList.add('hidden');
+            mainScreen.classList.remove('hidden');
+        }
+        
+        function displayError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.remove('hidden');
+        }
+
+        async function listFiles(folderPath) {
+            fileListContainer.innerHTML = '';
+            fileListContainer.innerHTML = `<p>Carregando arquivos...</p>`;
+        
+            try {
+                const storageRef = ref(storage, folderPath);
+                const fileList = await listAll(storageRef);
+        
+                if (fileList.items.length === 0) {
+                    fileListContainer.innerHTML = `<p>Nenhum arquivo encontrado nesta pasta.</p>`;
+                    return;
+                }
+        
+                fileListContainer.innerHTML = '';
+                for (const itemRef of fileList.items) {
+                    const url = await getDownloadURL(itemRef);
+                    const fileName = itemRef.name;
+        
+                    const button = document.createElement('button');
+                    button.textContent = fileName;
+                    button.addEventListener('click', () => {
+                        openPdfViewer(url, fileName);
+                    });
+                    fileListContainer.appendChild(button);
+                }
+            } catch (error) {
+                console.error("Erro ao listar arquivos:", error);
+                fileListContainer.innerHTML = `<p>Erro ao carregar arquivos. Tente novamente.</p>`;
+            }
+        }
+        
+        function openPdfViewer(url, fileName) {
+            pdfTitle.textContent = fileName;
+            pdfModal.classList.remove('hidden');
+            
+            const googleViewerUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
+            
+            pdfViewerIframe.src = googleViewerUrl;
+        }
+        
+        closeModalBtn.addEventListener('click', () => {
+            pdfModal.classList.add('hidden');
+            pdfViewerIframe.src = "";
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const usuario = usernameInput.value.trim();
+            const senha = passwordInput.value.trim();
+            if (!usuario || !senha) {
+                displayError("Por favor, preencha todos os campos.");
+                return;
+            }
+            validateLogin(usuario, senha);
+        });
+        
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const folder = button.getAttribute('data-folder');
+                listFiles(folder);
+            });
+        });
+    </script>
+</body>
+</html>
